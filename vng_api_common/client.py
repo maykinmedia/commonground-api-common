@@ -38,9 +38,7 @@ def to_internal_data(response: Response) -> dict | list | None:
 
 
 class Client(APIClient):
-    def request(
-        self, method: str | bytes, url: str | bytes, *args, **kwargs
-    ) -> Response:
+    def request(self, method: str, url: str | bytes, *args, **kwargs) -> Response:
         headers = kwargs.pop("headers", {})
         headers.setdefault("Accept", "application/json")
         headers.setdefault("Content-Type", "application/json")
